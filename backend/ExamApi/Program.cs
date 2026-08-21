@@ -1,3 +1,6 @@
+using ExamApi.Data;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 const string CorsPolicy = "AllowAngularApp";
@@ -18,7 +21,9 @@ builder.Services.AddCors(options =>
         .AllowAnyMethod());
 });
 
-// TODO (Phase 2): builder.Services.AddDbContext<AppDbContext>(...)
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+
 // TODO (Phase 3): builder.Services.AddScoped<IQuestionService, QuestionService>();
 
 var app = builder.Build();
@@ -27,6 +32,12 @@ var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
 {
+    // สร้าง/อัปเดต schema ให้อัตโนมัติตอนรัน dev — ไม่ต้องสั่ง dotnet ef database update เอง
+    using (var scope = app.Services.CreateScope())
+    {
+        scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.Migrate();
+    }
+
     app.MapOpenApi();
 
     // Swagger UI
