@@ -50,6 +50,7 @@ public class QuestionService(IQuestionRepository repository) : IQuestionService
     public async Task<List<QuestionDto>> GetAllAsync(CancellationToken cancellationToken = default)
     {
         var questions = await repository.GetAllAsync(cancellationToken);
+
         return questions.Select(q => new QuestionDto
         {
             Id = q.Id,
@@ -60,5 +61,15 @@ public class QuestionService(IQuestionRepository repository) : IQuestionService
         })
         .ToList();
 
+    }
+
+    public async Task DeleteAsync(int id, CancellationToken cancellationToken = default)
+    {
+        var question = await repository.GetByIdAsync(id, cancellationToken) ?? throw new NotFoundException($"ไม่พบข้อสอบที่ต้องการลบ (Id: {id})");
+
+        question.IsDeleted = true;
+        question.UpdatedDate = DateTime.Now;
+
+        await repository.UpdateAsync(question, cancellationToken);
     }
 }

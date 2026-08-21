@@ -21,4 +21,15 @@ public class QuestionRepository(AppDbContext db) : IQuestionRepository
             .OrderBy(q => q.Id)
             .ToListAsync(cancellationToken);
     }
+
+    public async Task<Question?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
+    {
+        return await db.Questions.FirstOrDefaultAsync(q => q.Id == id, cancellationToken);
+    }
+
+    public async Task UpdateAsync(Question question, CancellationToken cancellationToken = default)
+    {
+        db.Questions.Update(question);
+        await db.SaveChangesAsync(cancellationToken);
+    }
 }
