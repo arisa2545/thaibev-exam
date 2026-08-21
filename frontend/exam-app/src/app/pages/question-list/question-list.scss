@@ -8,19 +8,36 @@
     border: none;
     color: white;
     cursor: pointer;
-    font-size: 16px;
-    margin-bottom: 16px;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
 }
 
 .question-item {
     margin-bottom: 24px;
+}
+
+.question-item-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
 
     span {
-        display: block;
         font-size: 16px;
         font-weight: 600;
-        margin-bottom: 12px;
     }
+
+    .delete-question-btn {
+        background-color: #d94237;
+        border: none;
+        border-radius: 8px;
+        padding: 4px 12px;
+        color: white;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
 }
 
 .question-item-choice {

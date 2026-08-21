@@ -14,7 +14,11 @@
 
   @for (question of questions(); track question.id; let i = $index) {
     <div class="question-item">
-      <span>{{ i + 1 }}. {{ question.questionText }}</span>
+      <div class="question-item-header">
+        <span>{{ i + 1 }}. {{ question.questionText }}</span>
+        <button class="delete-question-btn" (click)="openDeleteConfirm(question, i + 1)">ลบ</button>
+      </div>
+      
 
       @for (choice of question.choices; track choice.choiceNo) {
         <div class="question-item-choice">
@@ -25,3 +29,15 @@
     </div>
   }
 </div>
+
+@if (deleteTarget(); as target) {
+  <app-confirm-dialog
+    title="ยืนยันการลบข้อสอบ"
+    [message]="'ต้องการลบข้อสอบข้อ ' + target.no + ' ใช่หรือไม่?'"
+    [detail]="target.question.questionText"
+    confirmText="ลบ"
+    cancelText="ยกเลิก"
+    [isProcessing]="isDeleting()"
+    (confirmed)="confirmDelete()"
+    (cancelled)="closeDeleteConfirm()" />
+}

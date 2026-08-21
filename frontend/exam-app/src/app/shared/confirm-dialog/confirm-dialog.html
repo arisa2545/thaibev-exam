@@ -1,0 +1,26 @@
+<div class="dialog-overlay" (click)="onCancel()">
+  <div
+    class="dialog-box"
+    role="dialog"
+    aria-modal="true"
+    (click)="$event.stopPropagation()">
+    <h2 class="dialog-title">{{ title() }}</h2>
+
+    @if (message()) {
+      <p class="dialog-message">{{ message() }}</p>
+    }
+
+    @if (detail()) {
+      <p class="dialog-detail">{{ detail() }}</p>
+    }
+
+    <div class="dialog-actions">
+      <button type="button" class="dialog-cancel-btn" (click)="onCancel()" [disabled]="isProcessing()">
+        {{ cancelText() }}
+      </button>
+      <button type="button" class="dialog-confirm-btn" (click)="onConfirm()" [disabled]="isProcessing()">
+        {{ isProcessing() ? 'กำลังลบ...' : confirmText() }}
+      </button>
+    </div>
+  </div>
+</div>

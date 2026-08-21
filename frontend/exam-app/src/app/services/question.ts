@@ -16,4 +16,8 @@ export class QuestionService {
   create(request: CreateQuestionRequest): Observable<{ id: number }> {
     return this.http.post<{ id: number }>(this.apiUrl, request);
   }
+
+  delete(questionId: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${questionId}`);
+  }
 }
