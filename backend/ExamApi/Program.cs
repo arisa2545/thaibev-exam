@@ -1,11 +1,11 @@
 using ExamApi.Data;
+using ExamApi.Repositories;
+using ExamApi.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 const string CorsPolicy = "AllowAngularApp";
-
-// ---------- Services ----------
 
 builder.Services.AddControllers();
 
@@ -23,12 +23,10 @@ builder.Services.AddCors(options =>
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
-
-// TODO (Phase 3): builder.Services.AddScoped<IQuestionService, QuestionService>();
+builder.Services.AddScoped<IQuestionService, QuestionService>();
+builder.Services.AddScoped<IQuestionRepository, QuestionRepository>();
 
 var app = builder.Build();
-
-// ---------- HTTP pipeline ----------
 
 if (app.Environment.IsDevelopment())
 {
