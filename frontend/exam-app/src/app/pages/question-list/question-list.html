@@ -1,0 +1,27 @@
+<div class="question-list-container">
+  <button class="create-btn">เพิ่มข้อสอบ</button>
+  @if (isLoading()) {
+    <p>กำลังโหลด...</p>
+  }
+
+  @if (errorMessage()) {
+    <p>{{ errorMessage() }}</p>
+  }
+
+  @if (!isLoading() && questions().length === 0) {
+    <p>ยังไม่มีข้อมูลข้อสอบ กรุณาเพิ่มข้อสอบใหม่</p>
+  }
+
+  @for (question of questions(); track question.id; let i = $index) {
+    <div class="question-item">
+      <span>{{ i + 1 }}. {{ question.questionText }}</span>
+
+      @for (choice of question.choices; track choice.choiceNo) {
+        <div class="question-item-choice">
+          <input type="radio" [name]="'question-' + question.id" [value]="choice.choiceNo" />
+          <label>{{ choice.choiceText }}</label>
+        </div>
+      }
+    </div>
+  }
+</div>
