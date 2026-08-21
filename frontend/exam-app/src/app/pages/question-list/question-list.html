@@ -1,15 +1,18 @@
 <div class="question-list-container">
   <button class="create-btn" routerLink="/question-create">เพิ่มข้อสอบ</button>
   @if (isLoading()) {
-    <p>กำลังโหลด...</p>
+    <div class="state-box"><span class="spinner"></span></div>
   }
 
   @if (errorMessage()) {
-    <p>{{ errorMessage() }}</p>
+    <p class="error-box">{{ errorMessage() }}</p>
   }
 
   @if (!isLoading() && questions().length === 0) {
-    <p>ยังไม่มีข้อมูลข้อสอบ กรุณาเพิ่มข้อสอบใหม่</p>
+    <div class="state-box empty-state">
+      <img class="empty-icon" src="empty.png" alt="" />
+      <p>ยังไม่มีข้อมูลข้อสอบ กรุณาเพิ่มข้อสอบใหม่</p>
+    </div>
   }
 
   @for (question of questions(); track question.id; let i = $index) {

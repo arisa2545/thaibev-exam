@@ -68,6 +68,7 @@
     border: none;
     border-radius: 8px;
     cursor: pointer;
+    transition: background-color 0.15s;
 
     &:disabled {
         opacity: 0.6;
@@ -77,8 +78,16 @@
 
 .save-btn {
     background-color: #5DAF33;
+
+    &:hover:not(:disabled) {
+        background-color: #4E9429;
+    }
 }
 
 .cancel-btn {
     background-color: #D93025;
+
+    &:hover:not(:disabled) {
+        background-color: #B32218;
+    }
 }
