@@ -1,0 +1,84 @@
+.question-create-container {
+    max-width: 720px;
+    margin: 96px auto;
+}
+
+.page-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 48px;
+}
+
+.form-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.form-label {
+    width: 86px;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: right;
+}
+
+.form-field {
+    flex: 1;
+
+    input {
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+        border: 2px solid #222;
+        border-radius: 4px;
+        outline: none;
+
+        &:focus {
+            border-color: #0FA958;
+        }
+    }
+}
+
+.error-text {
+    color: #D93025;
+    font-size: 14px;
+    margin: 6px 0 0;
+}
+
+.form-error {
+    text-align: center;
+    margin-top: 16px;
+}
+
+.action-row {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 48px;
+}
+
+.save-btn,
+.cancel-btn {
+    padding: 12px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
+.save-btn {
+    background-color: #5DAF33;
+}
+
+.cancel-btn {
+    background-color: #D93025;
+}

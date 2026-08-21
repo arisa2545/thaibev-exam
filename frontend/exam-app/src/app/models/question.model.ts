@@ -8,3 +8,8 @@ export interface Question {
   questionText: string;
   choices: Choice[];
 }
+
+export interface CreateQuestionRequest {
+  questionText: string;
+  choices: string[];
+}

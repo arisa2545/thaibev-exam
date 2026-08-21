@@ -1,9 +1,10 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { Question } from '../../models/question.model';
 import { QuestionService } from '../../services/question';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-question-list',
   styleUrl: './question-list.scss',
   templateUrl: './question-list.html',

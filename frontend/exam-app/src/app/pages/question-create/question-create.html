@@ -1,0 +1,44 @@
+<div class="question-create-container">
+  <h1 class="page-title">เพิ่มข้อสอบใหม่</h1>
+
+  <form [formGroup]="form" (ngSubmit)="onSave()">
+    <div class="form-row">
+      <label class="form-label" for="questionText">คำถาม</label>
+      <div class="form-field">
+        <input id="questionText" type="text" formControlName="questionText" />
+        @if (form.controls.questionText.touched && form.controls.questionText.invalid) {
+          <p class="error-text">กรุณากรอกคำถาม</p>
+        }
+      </div>
+    </div>
+
+    @for (choice of choices.controls; track $index) {
+      <div class="form-row">
+        <label class="form-label" [for]="'choice' + $index">คำตอบ {{ $index + 1 }}</label>
+        <div class="form-field">
+          <input
+            [id]="'choice' + $index"
+            type="text"
+            [formControl]="choice" />
+        </div>
+      </div>
+    }
+
+    @if (hasSubmitted() && form.hasError('minChoices')) {
+      <p class="error-text form-error">กรุณากรอกคำตอบอย่างน้อย {{ minChoiceCount }} ข้อ</p>
+    }
+
+    @if (errorMessage()) {
+      <p class="error-text form-error">{{ errorMessage() }}</p>
+    }
+
+    <div class="action-row">
+      <button type="submit" class="save-btn" [disabled]="isSaving()">
+        {{ isSaving() ? 'กำลังบันทึก...' : 'บันทึก' }}
+      </button>
+      <button type="button" class="cancel-btn" (click)="onCancel()" [disabled]="isSaving()">
+        ยกเลิก
+      </button>
+    </div>
+  </form>
+</div>
