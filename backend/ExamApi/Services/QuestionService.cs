@@ -46,4 +46,19 @@ public class QuestionService(IQuestionRepository repository) : IQuestionService
 
         return question.Id;
     }
+
+    public async Task<List<QuestionDto>> GetAllAsync(CancellationToken cancellationToken = default)
+    {
+        var questions = await repository.GetAllAsync(cancellationToken);
+        return questions.Select(q => new QuestionDto
+        {
+            Id = q.Id,
+            QuestionText = q.QuestionText,
+            Choices = q.Choices
+                .Select(c => new ChoiceDto { ChoiceNo = c.ChoiceNo, ChoiceText = c.ChoiceText })
+                .ToList()
+        })
+        .ToList();
+
+    }
 }

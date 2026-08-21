@@ -7,7 +7,7 @@ namespace ExamApi.Controllers;
 
 [ApiController]
 [Route("api/questions")]
-public class QuestionController(IQuestionService questionService) : ControllerBase
+public class QuestionController(IQuestionService service) : ControllerBase
 {
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created)]
@@ -16,7 +16,7 @@ public class QuestionController(IQuestionService questionService) : ControllerBa
     {
         try
         {
-            var id = await questionService.CreateAsync(request, cancellationToken);
+            var id = await service.CreateAsync(request, cancellationToken);
             return StatusCode(StatusCodes.Status201Created, new { id });
         }
         catch (ValidationException ex)
@@ -24,5 +24,12 @@ public class QuestionController(IQuestionService questionService) : ControllerBa
             return BadRequest(new { message = ex.Message });
         }
 
+    }
+
+    [HttpGet]
+    [ProducesResponseType<List<QuestionDto>>(StatusCodes.Status200OK)]
+    public async Task<List<QuestionDto>> GetQuestionsAsync(CancellationToken cancellationToken)
+    {
+        return await service.GetAllAsync(cancellationToken);
     }
 }
