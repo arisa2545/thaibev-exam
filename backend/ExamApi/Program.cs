@@ -41,8 +41,8 @@ if (app.Environment.IsDevelopment())
     // Swagger UI
     app.UseSwaggerUI(options =>
     {
-        options.SwaggerEndpoint("/openapi/v1.json", "Thaibev Exam API v1");
-        options.DocumentTitle = "Thaibev Exam API";
+        options.SwaggerEndpoint("/openapi/v1.json", "Exam Management API v1");
+        options.DocumentTitle = "Exam Management API";
     });
 }
 else

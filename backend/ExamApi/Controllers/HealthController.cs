@@ -13,7 +13,7 @@ public sealed class HealthController : ControllerBase
     public IActionResult Get() => Ok(new
     {
         status = "ok",
-        service = "Thaibev Exam API",
+        service = "Exam Management API",
         timestamp = DateTime.Now
     });
 }
